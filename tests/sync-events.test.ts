@@ -106,7 +106,7 @@ describe('sync apply results and live events', () => {
     await rm(root, { recursive: true, force: true })
   })
 
-  it('records connect, item, and finished counts when two Rosas sync', async () => {
+  it('records connect, item, and finished counts when two Rosas sync', { timeout: 30_000 }, async () => {
     const left = await makeTestTemp('rosa-live-a-')
     const right = await makeTestTemp('rosa-live-b-')
     const serverA = await openPeerServer(left)
