@@ -19,6 +19,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Newer npm skips dependency install scripts; fetch the Electron binary explicitly.
+      - run: node node_modules/electron/install.js
       - run: npm test
       - run: npm run typecheck
       - run: node scripts/validate-community.mjs
