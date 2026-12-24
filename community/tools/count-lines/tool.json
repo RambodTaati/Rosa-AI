@@ -1,0 +1,13 @@
+{
+  "name": "count_lines",
+  "description": "Count the lines in a workspace file.",
+  "kind": "shell",
+  "template": "wc -l {{path}}",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": { "type": "string", "description": "File path inside the workspace" }
+    },
+    "required": ["path"]
+  }
+}

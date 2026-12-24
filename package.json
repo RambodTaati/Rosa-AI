@@ -1,0 +1,120 @@
+{
+  "name": "rosa-ai",
+  "version": "0.1.0",
+  "description": "Rosa AI — desktop companion with a local llama.cpp engine, skills, memory, and tools",
+  "main": "./out/main/index.js",
+  "author": "Rambod Taati",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "start": "electron-vite preview",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
+    "typecheck:web": "tsc --noEmit -p tsconfig.web.json --composite false",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web",
+    "build": "npm run typecheck && electron-vite build",
+    "build:win": "node scripts/dist-win.mjs",
+    "dist:win": "node scripts/dist-win.mjs",
+    "build:linux": "node scripts/dist-linux.mjs",
+    "dist:linux": "node scripts/dist-linux.mjs",
+    "test": "vitest run"
+  },
+  "build": {
+    "appId": "app.rosa.desktop",
+    "productName": "Rosa AI",
+    "executableName": "rosa",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "out/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "icon": "build/icon.png",
+    "forceCodeSigning": false,
+    "win": {
+      "icon": "build/icon.ico",
+      "executableName": "rosa",
+      "signAndEditExecutable": true,
+      "signExecutable": false,
+      "verifyUpdateCodeSignature": false,
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "differentialPackage": false,
+      "include": "installer.nsh",
+      "shortcutName": "Rosa AI",
+      "artifactName": "Rosa-AI-${version}-windows-x64-setup.exe"
+    },
+    "portable": {
+      "artifactName": "Rosa-AI-${version}-windows-x64-portable.exe"
+    },
+    "linux": {
+      "executableName": "rosa",
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        },
+        {
+          "target": "tar.gz",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "rosa.${ext}"
+    }
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "electron": "^44.9.1",
+    "electron-builder": "^26.0.12",
+    "electron-vite": "^5.0.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.6",
+    "vitest": "^4.1.4"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/vazirmatn": "^5.3.1",
+    "katex": "^0.19.1",
+    "lucide-react": "^1.7.0",
+    "react-markdown": "^10.1.0",
+    "react-syntax-highlighter": "^16.1.1",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0"
+  }
+}

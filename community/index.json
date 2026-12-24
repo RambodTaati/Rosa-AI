@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "summarize-notes",
+      "kind": "skill",
+      "name": "Summarize notes",
+      "nameFa": "خلاصه یادداشت",
+      "description": "Turn a page of notes into a short summary with the decisions and the next step.",
+      "path": "skills/summarize-notes/SKILL.md",
+      "author": "Rosa AI community",
+      "version": "1.0.0",
+      "tags": ["writing", "notes"]
+    },
+    {
+      "id": "count-lines",
+      "kind": "tool",
+      "name": "count_lines",
+      "description": "Count the lines in a workspace file.",
+      "path": "tools/count-lines/tool.json",
+      "author": "Rosa AI community",
+      "version": "1.0.0",
+      "tags": ["files"]
+    }
+  ]
+}
