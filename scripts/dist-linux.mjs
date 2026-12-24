@@ -23,4 +23,4 @@ function run(command, args) {
 }
 
 run('npm', ['run', 'build'])
-run(process.execPath, [builderCli, '--linux', 'AppImage', 'tar.gz', '--x64'])
+run(process.execPath, [builderCli, '--linux', 'AppImage', 'tar.gz', '--x64', '--publish', 'never'])

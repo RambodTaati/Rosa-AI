@@ -40,4 +40,4 @@ function run(command, args) {
 }
 
 run('npm.cmd', ['run', 'build'])
-run(process.execPath, [builderCli, '--win', '--x64'])
+run(process.execPath, [builderCli, '--win', '--x64', '--publish', 'never'])
