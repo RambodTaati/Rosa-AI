@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security report
+    url: https://github.com/RambodTaati/Rosa-AI/security/advisories/new
+    about: Report a vulnerability privately. Do not open a public issue.
+  - name: Questions and ideas
+    url: https://github.com/RambodTaati/Rosa-AI/discussions
+    about: Ask a question or start a discussion.

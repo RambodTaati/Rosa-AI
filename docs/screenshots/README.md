@@ -1,9 +1,7 @@
 # Screenshots
 
-Place public screenshots here before the GitHub release:
+Public screenshots used by the README files:
 
-- `chat-fa.png` — گفتگوی فارسی
-- `marketplace.png` — بازارچه مهارت‌ها
-- `models.png` — مدل‌ها
-
-The README points at these files. Add the images when the GitHub repository exists.
+- `chat-fa.png` — Persian chat / گفتگوی فارسی
+- `marketplace.png` — Skill marketplace / بازارچه مهارت‌ها
+- `models.png` — Models / مدل‌ها
